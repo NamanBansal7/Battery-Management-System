@@ -138,6 +138,8 @@ I²R losses and ambient cooling effects.
 
 MIT License
 
+## Example Outputs
+
 <img width="1607" height="1121" alt="sim_charge_plots" src="https://github.com/user-attachments/assets/3347b1e1-81fe-424b-a0c6-175173968b91" />
 
 <img width="1604" height="1121" alt="sim_discharge_plots" src="https://github.com/user-attachments/assets/d1b48f15-536b-4f1c-8a42-7e77c32ab13d" />
