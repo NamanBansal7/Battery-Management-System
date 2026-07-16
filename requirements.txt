@@ -1,0 +1,9 @@
+matplotlib>=3.5.0
+
+# Phase 5 — Streamlit dashboard
+streamlit>=1.36.0
+plotly>=5.20.0
+pandas>=2.0.0
+
+# Phase 6 — Automated PDF report generation
+reportlab>=4.0.0
