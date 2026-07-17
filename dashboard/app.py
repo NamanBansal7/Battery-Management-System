@@ -60,7 +60,6 @@ with st.sidebar:
         st.info("No simulation configured yet.")
 
     st.divider()
-    st.toggle("Dark mode", key="dark_mode")
     st.caption("Battery Management System — Phase 5 Dashboard")
 
 nav.run()

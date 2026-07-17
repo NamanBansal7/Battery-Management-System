@@ -37,7 +37,6 @@ def init_session_state() -> None:
         "cfg": SimConfig(),         # last-used configuration
         "running": False,           # Start/Pause/Resume state (Stage 5.7)
         "status_label": "Not started",
-        "dark_mode": True,
         "steps_per_frame": 4,       # sim ticks advanced per animation frame
         "playback_delay": 0.05,     # seconds between frames
         "last_aging_history": None, # cached Stage 5.9 multi-cycle run
@@ -60,20 +59,52 @@ def get_sim() -> Optional[LiveSimulator]:
 
 # ──────────────────────────────────────────────────────────────────────
 def inject_css() -> None:
-    dark = st.session_state.get("dark_mode", True)
-    bg = "#0e1117" if dark else "#ffffff"
-    card_bg = "#171b24" if dark else "#f4f6f8"
-    text = "#e6e6e6" if dark else "#111111"
-    subtext = "#9aa4b2" if dark else "#5b6470"
-    border = "#262b36" if dark else "#e2e5ea"
+    """Single fixed dark theme (light mode removed)."""
+    bg         = "#0e1117"
+    sidebar_bg = "#11151c"
+    card_bg    = "#171b24"
+    text       = "#e6e6e6"
+    subtext    = "#9aa4b2"
+    border     = "#262b36"
+    input_bg   = "#1c212c"
 
     st.markdown(
         f"""
         <style>
         .stApp {{ background-color: {bg}; }}
+        [data-testid="stHeader"] {{ background-color: {bg}; }}
+        [data-testid="stSidebar"] {{ background-color: {sidebar_bg}; border-right: 1px solid {border}; }}
+        [data-testid="stSidebar"] * {{ color: {text} !important; }}
+
         html, body, [class*="css"] {{
             font-family: "Inter", "Segoe UI", system-ui, sans-serif;
         }}
+
+        h1, h2, h3, h4, h5, h6, p, span, label, li,
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{
+            color: {text} !important;
+        }}
+        [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{
+            color: {subtext} !important;
+        }}
+        hr {{ border-color: {border} !important; }}
+
+        [data-baseweb="select"] > div, .stNumberInput input, .stTextInput input {{
+            background-color: {input_bg} !important;
+            color: {text} !important;
+            border-color: {border} !important;
+        }}
+        [data-baseweb="select"] * {{ color: {text} !important; }}
+        [data-baseweb="popover"] * {{ color: {text} !important; }}
+        div[data-baseweb="popover"] {{ background-color: {input_bg} !important; }}
+
+        .stButton > button, .stDownloadButton > button {{
+            background-color: {card_bg};
+            color: {text} !important;
+            border: 1px solid {border};
+        }}
+
         .bms-card {{
             background: {card_bg};
             border: 1px solid {border};
@@ -87,16 +118,16 @@ def inject_css() -> None:
             font-weight: 600;
             letter-spacing: .04em;
             text-transform: uppercase;
-            color: {subtext};
+            color: {subtext} !important;
         }}
         .bms-card .value {{
             font-size: 1.6rem;
             font-weight: 700;
-            color: {text};
+            color: {text} !important;
         }}
         .bms-card .sub {{
             font-size: 0.78rem;
-            color: {subtext};
+            color: {subtext} !important;
             margin-top: 2px;
         }}
         .status-pill {{
@@ -109,7 +140,7 @@ def inject_css() -> None:
         .section-title {{
             font-size: 1.05rem;
             font-weight: 700;
-            color: {text};
+            color: {text} !important;
             margin: 6px 0 10px 0;
             border-left: 4px solid #6366f1;
             padding-left: 10px;
